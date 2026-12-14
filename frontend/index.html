@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniAMM Exchange</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">M</div>
+        <div>
+            <h2>MiniAMM</h2>
+            <small>Decentralized Exchange</small>
+        </div>
+    </div>
+
+    <div class="wallet-actions">
+    <div class="network">● Hardhat Local Network</div>
+
+    <button id="connectWallet" class="wallet-button">
+        Connect Wallet
+    </button>
+
+    <button id="disconnectWallet" hidden>
+        Use Local Account
+    </button>
+</div>v class="network">● Hardhat Local Network</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="eyebrow">DECENTRALIZED FINANCE</span>
+        <h1>Trade. Provide. Earn.</h1>
+        <p>Constant-product automated market maker inspired by Uniswap V2.</p>
+    </section>
+
+    <section class="account-bar">
+        <div>
+            <label>Active account</label>
+            <select id="account"></select>
+        </div>
+        <span id="address">Connecting...</span>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Token A Reserve</span>
+            <h2 id="reserveA">—</h2>
+            <small>TKA</small>
+        </div>
+
+        <div class="stat">
+            <span>Token B Reserve</span>
+            <h2 id="reserveB">—</h2>
+            <small>TKB</small>
+        </div>
+
+        <div class="stat">
+            <span>Trading Fee</span>
+            <h2>0.3%</h2>
+            <small>Per swap</small>
+        </div>
+
+        <div class="stat">
+            <span>Pool Price</span>
+            <h2 id="price">—</h2>
+            <small>TKB per TKA</small>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <div class="panel">
+
+            <div class="tabs">
+                <button class="tab active" data-tab="swap">Swap</button>
+                <button class="tab" data-tab="add">Add Liquidity</button>
+                <button class="tab" data-tab="remove">Remove</button>
+            </div>
+
+            <div id="swap" class="tab-content active">
+
+                <h2>Swap tokens</h2>
+
+                <label>Trading direction</label>
+                <select id="direction">
+                    <option value="A">TKA → TKB</option>
+                    <option value="B">TKB → TKA</option>
+                </select>
+
+                <label>You pay</label>
+                <input id="swapAmount" type="number" min="0" value="1000">
+
+                <label>Estimated output</label>
+                <div class="output" id="estimated">0</div>
+
+                <label>Slippage tolerance (%)</label>
+                <input id="slippage" type="number" value="1" min="0" max="100" step="0.1">
+
+                <button class="primary" id="swapButton">
+                    Swap Tokens
+                </button>
+
+            </div>
+
+            <div id="add" class="tab-content">
+
+                <h2>Add liquidity</h2>
+
+                <label>Token A amount</label>
+                <input id="addA" type="number" value="1000" min="0">
+
+                <label>Token B amount</label>
+                <input id="addB" type="number" value="4000" min="0">
+
+                <label>Minimum LP shares</label>
+                <input id="minShares" type="number" value="0" min="0">
+
+                <button class="primary" id="addButton">
+                    Add Liquidity
+                </button>
+
+            </div>
+
+            <div id="remove" class="tab-content">
+
+                <h2>Remove liquidity</h2>
+
+                <label>LP shares to burn</label>
+                <input id="removeShares" type="number" value="1000" min="0">
+
+                <label>Minimum Token A output</label>
+                <input id="minA" type="number" value="0" min="0">
+
+                <label>Minimum Token B output</label>
+                <input id="minB" type="number" value="0" min="0">
+
+                <button class="primary" id="removeButton">
+                    Remove Liquidity
+                </button>
+
+            </div>
+
+            <div id="status" class="status">
+                Ready
+            </div>
+
+        </div>
+
+        <aside>
+
+            <div class="panel">
+                <h2>Your portfolio</h2>
+
+                <div class="balance">
+                    <span>Token A · TKA</span>
+                    <strong id="balanceA">—</strong>
+                </div>
+
+                <div class="balance">
+                    <span>Token B · TKB</span>
+                    <strong id="balanceB">—</strong>
+                </div>
+
+                <div class="balance">
+                    <span>LP Shares · MLP</span>
+                    <strong id="lpBalance">—</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Pool analytics</h2>
+
+                <div class="balance">
+                    <span>Total LP supply</span>
+                    <strong id="totalSupply">—</strong>
+                </div>
+
+                <div class="balance">
+                    <span>Invariant (x × y)</span>
+                    <strong id="invariant">—</strong>
+                </div>
+
+                <div class="balance">
+                    <span>Reentrancy protection</span>
+                    <strong class="green">Enabled</strong>
+                </div>
+
+                <div class="balance">
+                    <span>Slippage protection</span>
+                    <strong class="green">Supported</strong>
+                </div>
+            </div>
+
+        </aside>
+
+    </section>
+
+    <section class="panel bonus">
+        <h2>Advanced pool operations</h2>
+        <p>Bonus functionality for direct token donations.</p>
+
+        <div class="actions">
+            <button id="donateButton">Donate 100 TKA</button>
+            <button id="syncButton">Sync Reserves</button>
+            <button id="skimButton">Skim Excess</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Transaction history</h2>
+        <div id="history">
+            <p>No transactions yet.</p>
+        </div>
+    </section>
+
+    <footer>
+        MiniAMM · Solidity · Hardhat · OpenZeppelin · Educational project
+    </footer>
+
+</main>
+
+<script type="module" src="./main.js"></script>
+
+</body>
+</html>
